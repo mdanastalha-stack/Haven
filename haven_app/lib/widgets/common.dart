@@ -22,9 +22,15 @@ class HavenLogo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mark = SizedBox.square(
-      dimension: size,
-      child: CustomPaint(painter: _HavenEmblemPainter(onDark: onDark)),
+    // Center keeps the mark square even when the parent (e.g. a ListView)
+    // forces full width; the factors make it shrink-wrap everywhere else.
+    final mark = Center(
+      widthFactor: 1,
+      heightFactor: 1,
+      child: SizedBox.square(
+        dimension: size,
+        child: CustomPaint(painter: _HavenEmblemPainter(onDark: onDark)),
+      ),
     );
     if (!showName) return mark;
     final t = Theme.of(context).textTheme;
