@@ -9,6 +9,17 @@ import '../../state/session.dart';
 import '../../theme/app_theme.dart';
 import '../../widgets/common.dart';
 
+const _labelStyle = TextStyle(
+  fontSize: 13,
+  fontWeight: FontWeight.w500,
+  color: HavenColors.muted,
+);
+const _valueStyle = TextStyle(
+  fontSize: 14,
+  fontWeight: FontWeight.w600,
+  color: HavenColors.ink,
+);
+
 /// The client's account screen.
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -89,14 +100,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
     final session = context.watch<Session>();
     final user = session.user!;
     return Scaffold(
-      appBar: AppBar(title: const Text('Account')),
+      appBar: AppBar(
+        title: const Text('Account'),
+        titleSpacing: Gap.page,
+        titleTextStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
+          fontSize: 24,
+        ),
+      ),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
           Center(
             child: Stack(
               children: [
-                Avatar(url: user.photoUrl, name: user.name, radius: 48),
+                Avatar(url: user.photoUrl, name: user.name, radius: 44),
                 Positioned(
                   right: 0,
                   bottom: 0,
@@ -107,11 +124,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       customBorder: const CircleBorder(),
                       onTap: _uploading ? null : () => _changePhoto(user),
                       child: Padding(
-                        padding: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(12),
                         child: _uploading
                             ? const SizedBox(
-                                width: 16,
-                                height: 16,
+                                width: 20,
+                                height: 20,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2,
                                   color: Colors.white,
@@ -119,7 +136,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               )
                             : const Icon(
                                 Icons.camera_alt_outlined,
-                                size: 16,
+                                size: 20,
                                 color: Colors.white,
                               ),
                       ),
@@ -151,8 +168,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Icons.mail_outline,
                     color: HavenColors.sage,
                   ),
-                  title: const Text('Email'),
-                  subtitle: Text(user.email),
+                  title: const Text('Email', style: _labelStyle),
+                  subtitle: Text(user.email, style: _valueStyle),
                 ),
                 const Divider(height: 1),
                 ListTile(
@@ -160,8 +177,11 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Icons.phone_outlined,
                     color: HavenColors.sage,
                   ),
-                  title: const Text('Phone'),
-                  subtitle: Text(user.phone.isEmpty ? '—' : user.phone),
+                  title: const Text('Phone', style: _labelStyle),
+                  subtitle: Text(
+                    user.phone.isEmpty ? '—' : user.phone,
+                    style: _valueStyle,
+                  ),
                 ),
                 const Divider(height: 1),
                 ListTile(

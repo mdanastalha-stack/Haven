@@ -31,7 +31,13 @@ class _SupportScreenState extends State<SupportScreen> {
       _stream = DbService.instance.customerTickets(uid);
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Support')),
+      appBar: AppBar(
+        title: const Text('Support'),
+        titleSpacing: Gap.page,
+        titleTextStyle: Theme.of(context).textTheme.headlineSmall?.copyWith(
+          fontSize: 24,
+        ),
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => showNewTicketSheet(context),
         icon: const Icon(Icons.add_comment_outlined),

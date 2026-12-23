@@ -112,12 +112,22 @@ class PageTitle extends StatelessWidget {
                 Text(eyebrow!.toUpperCase(), style: t.labelSmall),
                 const SizedBox(height: 6),
               ],
-              Text(title, style: t.headlineMedium),
+              Text(
+                title,
+                style: t.headlineMedium?.copyWith(
+                  fontSize: 24,
+                  height: 1.33,
+                  letterSpacing: -0.4,
+                ),
+              ),
               if (subtitle != null) ...[
                 const SizedBox(height: 6),
                 Text(
                   subtitle!,
-                  style: t.bodyMedium?.copyWith(color: HavenColors.muted),
+                  style: t.bodyMedium?.copyWith(
+                    fontSize: 14,
+                    color: HavenColors.muted,
+                  ),
                 ),
               ],
             ],

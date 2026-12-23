@@ -21,11 +21,11 @@ class _CustomerShellState extends State<CustomerShell> {
     return Scaffold(
       body: FadeIndexedStack(
         index: _index,
-        children: const [
-          ExploreScreen(),
-          MyBookingsScreen(),
-          SupportScreen(),
-          ProfileScreen(),
+        children: [
+          const ExploreScreen(),
+          MyBookingsScreen(onExplore: () => setState(() => _index = 0)),
+          const SupportScreen(),
+          const ProfileScreen(),
         ],
       ),
       bottomNavigationBar: NavigationBar(
