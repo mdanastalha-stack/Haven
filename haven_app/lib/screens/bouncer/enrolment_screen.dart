@@ -20,7 +20,7 @@ const _stepTitles = [
 const _genders = ['Male', 'Female', 'Other', 'Prefer not to say'];
 const _declaration =
     'I declare that the information and documents I have provided are true and my own. '
-    'I consent to Haven and my agency verifying them, including background checks, '
+    'I consent to GuardLink and my agency verifying them, including background checks, '
     'and to my location being recorded when I check in or out of a shift.';
 
 /// Profile / enrolment wizard. Every "Save" stores a draft.

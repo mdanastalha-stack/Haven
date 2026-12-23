@@ -87,7 +87,7 @@ class VerificationCard extends StatelessWidget {
       ),
       VerificationStatus.suspended => (
         Icons.pause_circle_outline,
-        'Your profile is suspended. Please contact your agency or Haven support.',
+        'Your profile is suspended. Please contact your agency or GuardLink support.',
         null,
       ),
       _ => (Icons.info_outline, '', null),

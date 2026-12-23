@@ -124,7 +124,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   const Text(
-                    'New to Haven?',
+                    'New to GuardLink?',
                     style: TextStyle(color: HavenColors.muted),
                   ),
                   TextButton(

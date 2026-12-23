@@ -5,16 +5,19 @@ import '../models/booking.dart';
 import '../theme/app_theme.dart';
 import 'ui.dart';
 
-/// Haven emblem — a shield holding two figures linked by a velvet rope.
-/// The figures are the guards at the door; together they form an "H";
-/// the rope dips into a gentle smile: protection, given with care.
+/// GuardLink emblem — a "G" drawn as one line: the guard's ring around you,
+/// turning inward to link with you (the amber point).
 /// Geometry mirrors brand/haven-emblem.svg (100×100 design grid).
 class HavenLogo extends StatelessWidget {
   final double size;
   final bool showName;
   final bool onDark;
+
+  /// 0 to 1: how much of the mark is drawn, for entrance animations.
+  final double progress;
   const HavenLogo({
     super.key,
+    this.progress = 1,
     this.size = 56,
     this.showName = true,
     this.onDark = false,
@@ -29,7 +32,9 @@ class HavenLogo extends StatelessWidget {
       heightFactor: 1,
       child: SizedBox.square(
         dimension: size,
-        child: CustomPaint(painter: _HavenEmblemPainter(onDark: onDark)),
+        child: CustomPaint(
+          painter: _HavenEmblemPainter(onDark: onDark, progress: progress),
+        ),
       ),
     );
     if (!showName) return mark;
@@ -40,7 +45,7 @@ class HavenLogo extends StatelessWidget {
         mark,
         SizedBox(height: size * 0.22),
         Text(
-          'Haven',
+          'GuardLink',
           style: t.displaySmall?.copyWith(
             color: onDark ? Colors.white : HavenColors.ink,
           ),
@@ -62,58 +67,56 @@ class HavenLogo extends StatelessWidget {
 
 class _HavenEmblemPainter extends CustomPainter {
   final bool onDark;
-  const _HavenEmblemPainter({this.onDark = false});
+  final double progress;
+  const _HavenEmblemPainter({this.onDark = false, this.progress = 1});
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.scale(size.width / 100, size.height / 100);
 
-    final shield = Path()
-      ..moveTo(50, 4)
-      ..lineTo(88, 16)
-      ..lineTo(88, 48)
-      ..cubicTo(88, 72, 71, 88, 50, 96)
-      ..cubicTo(29, 88, 12, 72, 12, 48)
-      ..lineTo(12, 16)
-      ..close();
-    canvas.drawPath(
-      shield,
-      Paint()..color = onDark ? HavenColors.cream : HavenColors.sage,
-    );
+    final line = Paint()
+      ..color = onDark ? Colors.white : HavenColors.ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 13
+      ..strokeCap = StrokeCap.round;
+    double part(double from, double to) =>
+        Curves.easeInOutCubic.transform(
+          ((progress - from) / (to - from)).clamp(0.0, 1.0),
+        );
 
-    canvas
-      ..translate(50, 50)
-      ..scale(0.78)
-      ..translate(-50, -52);
-    final fg = Paint()
-      ..color = onDark ? HavenColors.sageDark : HavenColors.cream;
-    canvas
-      ..drawCircle(const Offset(32, 27), 6.5, fg)
-      ..drawCircle(const Offset(68, 27), 6.5, fg)
-      ..drawRRect(
-        RRect.fromLTRBR(26.5, 38, 37.5, 78, const Radius.circular(5.5)),
-        fg,
-      )
-      ..drawRRect(
-        RRect.fromLTRBR(62.5, 38, 73.5, 78, const Radius.circular(5.5)),
-        fg,
+    // The guard circles round.
+    final ring = part(0, 0.65);
+    if (ring > 0) {
+      canvas.drawArc(
+        Rect.fromCircle(center: const Offset(50, 50), radius: 34),
+        -0.75,
+        -5.533 * ring,
+        false,
+        line,
       );
+    }
 
-    final rope = Path()
-      ..moveTo(37.5, 50)
-      ..quadraticBezierTo(50, 66, 62.5, 50);
-    canvas.drawPath(
-      rope,
-      Paint()
-        ..color = onDark ? HavenColors.sand : HavenColors.sandLight
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 6.5
-        ..strokeCap = StrokeCap.round,
+    // Then reaches inward.
+    final reach = part(0.6, 0.85);
+    if (reach > 0) {
+      canvas.drawLine(
+        const Offset(84, 50),
+        Offset(84 - 28 * reach, 50),
+        line,
+      );
+    }
+
+    // Linked.
+    canvas.drawCircle(
+      const Offset(52, 50),
+      10 * part(0.8, 1),
+      Paint()..color = const Color(0xFFF2A93B),
     );
   }
 
   @override
-  bool shouldRepaint(covariant _HavenEmblemPainter old) => old.onDark != onDark;
+  bool shouldRepaint(covariant _HavenEmblemPainter old) =>
+      old.onDark != onDark || old.progress != progress;
 }
 
 /// Profile image with initials fallback. [square] gives a rounded square,

@@ -13,9 +13,9 @@ class LocationException implements Exception {
     LocationProblem.serviceOff =>
       'Location is turned off on this phone. Turn it on to check in or out.',
     LocationProblem.denied =>
-      'Haven needs your location to check you in or out. Please allow it and try again.',
+      'GuardLink needs your location to check you in or out. Please allow it and try again.',
     LocationProblem.deniedForever =>
-      'Location access is blocked for Haven. Open settings and allow location to check in or out.',
+      'Location access is blocked for GuardLink. Open settings and allow location to check in or out.',
   };
 }
 

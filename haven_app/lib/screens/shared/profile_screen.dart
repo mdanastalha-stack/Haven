@@ -138,7 +138,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           Center(
             child: Text(
-              'Haven member',
+              'GuardLink member',
               style: const TextStyle(color: HavenColors.muted),
             ),
           ),

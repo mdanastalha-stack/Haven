@@ -25,7 +25,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
       context,
       title: 'Register independently?',
       message:
-          'We\'ll create your Haven profile. You can complete it, get verified and later ask an agency to take you on.',
+          'We\'ll create your GuardLink profile. You can complete it, get verified and later ask an agency to take you on.',
       confirm: 'Create profile',
       icon: Icons.badge_outlined,
     );
@@ -72,7 +72,7 @@ class _GetStartedScreenState extends State<GetStartedScreen> {
                   icon: Icons.vpn_key_outlined,
                   title: 'I have an invite code',
                   body:
-                      'Your agency added you to Haven and gave you an 8-character code.',
+                      'Your agency added you to GuardLink and gave you an 8-character code.',
                   onTap: _invite,
                 ),
               ),
