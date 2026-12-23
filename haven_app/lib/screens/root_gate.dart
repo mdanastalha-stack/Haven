@@ -48,7 +48,7 @@ class RootGate extends StatelessWidget {
             icon: Icons.desktop_windows_outlined,
             title: 'Use the web dashboard',
             message:
-                'Agency and admin accounts use the Haven web dashboard. This app is for booking security — sign out here and head to the dashboard to manage your work.',
+                'Agency and admin accounts use the GuardLink web dashboard. This app is for booking security — sign out here and head to the dashboard to manage your work.',
           ),
         };
     }

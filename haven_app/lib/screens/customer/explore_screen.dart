@@ -125,7 +125,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                           ? 'No agencies for ${serviceLabel(_service)} yet'
                           : 'No matches for "$_query"',
                       message: _query.isEmpty
-                          ? 'New agencies join Haven regularly. Try another service in the meantime.'
+                          ? 'New agencies join GuardLink regularly. Try another service in the meantime.'
                           : 'Try a different name or city.',
                     ),
                   );

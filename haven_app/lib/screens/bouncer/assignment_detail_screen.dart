@@ -58,7 +58,7 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
         context,
         title: 'Verification needed',
         message:
-            'Only verified personnel can accept work. Complete your profile and wait for Haven to verify it, then come back to this offer.',
+            'Only verified personnel can accept work. Complete your profile and wait for GuardLink to verify it, then come back to this offer.',
         confirm: 'OK',
         cancel: 'Close',
         icon: Icons.verified_user_outlined,
@@ -116,7 +116,7 @@ class _AssignmentDetailScreenState extends State<AssignmentDetailScreen> {
       context,
       title: 'Share your location?',
       message:
-          'To $action, Haven records your current location once. Your agency uses it to confirm you were on site. We don\'t track you in the background.',
+          'To $action, GuardLink records your current location once. Your agency uses it to confirm you were on site. We don\'t track you in the background.',
       confirm: 'Continue',
       cancel: 'Cancel',
       icon: Icons.location_on_outlined,

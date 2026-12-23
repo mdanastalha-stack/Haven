@@ -57,7 +57,7 @@ class _SupportScreenState extends State<SupportScreen> {
                 SoftBanner(
                   icon: Icons.support_agent_rounded,
                   text:
-                      'Haven support: ${[session.supportEmail, session.supportPhone].where((s) => s.isNotEmpty).join(' · ')}',
+                      'GuardLink support: ${[session.supportEmail, session.supportPhone].where((s) => s.isNotEmpty).join(' · ')}',
                 ),
                 const SizedBox(height: 16),
               ],
@@ -277,7 +277,7 @@ class _Bubble extends StatelessWidget {
     final who = mine
         ? 'You'
         : message.by == 'admin'
-        ? 'Haven support'
+        ? 'GuardLink support'
         : (message.name.isEmpty ? 'Agency' : message.name);
     return Align(
       alignment: mine ? Alignment.centerRight : Alignment.centerLeft,
@@ -425,7 +425,7 @@ class _NewTicketSheetState extends State<_NewTicketSheet> {
               ),
               const SizedBox(height: 4),
               const Text(
-                'Tell us what happened — the agency and Haven will follow up.',
+                'Tell us what happened — the agency and GuardLink will follow up.',
                 style: TextStyle(color: HavenColors.muted),
               ),
               const SizedBox(height: 16),

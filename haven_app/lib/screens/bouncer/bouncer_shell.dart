@@ -75,7 +75,7 @@ class _LinkedShellState extends State<_LinkedShell> {
               icon: Icons.person_off_outlined,
               title: 'Profile not found',
               message:
-                  'Your personnel record was removed. Please contact your agency or Haven support.',
+                  'Your personnel record was removed. Please contact your agency or GuardLink support.',
             ),
           );
         }

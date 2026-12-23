@@ -116,7 +116,7 @@ class _AgencyDetailScreenState extends State<AgencyDetailScreen> {
                           if (a.verified) ...[
                             const SizedBox(height: 8),
                             const Pill(
-                              'Verified by Haven',
+                              'Verified by GuardLink',
                               icon: Icons.verified_rounded,
                             ),
                           ],
@@ -315,7 +315,7 @@ class _ReviewCard extends StatelessWidget {
             children: [
               Expanded(
                 child: Text(
-                  r.customerName.isEmpty ? 'Haven member' : r.customerName,
+                  r.customerName.isEmpty ? 'GuardLink member' : r.customerName,
                   style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
               ),

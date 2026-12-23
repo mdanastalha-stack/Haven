@@ -90,7 +90,7 @@ class _BouncerSupportScreenState extends State<BouncerSupportScreen> {
                     Text(
                       p.inAgency
                           ? 'Raise an emergency and your agency is alerted straight away. If anyone is in danger, call local emergency services first.'
-                          : 'Raise an emergency and Haven support is alerted. If anyone is in danger, call local emergency services first.',
+                          : 'Raise an emergency and GuardLink support is alerted. If anyone is in danger, call local emergency services first.',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const SizedBox(height: 12),
@@ -113,7 +113,7 @@ class _BouncerSupportScreenState extends State<BouncerSupportScreen> {
                 SoftBanner(
                   icon: Icons.support_agent_rounded,
                   text:
-                      'Haven support: ${[session.supportEmail, session.supportPhone].where((s) => s.isNotEmpty).join(' · ')}',
+                      'GuardLink support: ${[session.supportEmail, session.supportPhone].where((s) => s.isNotEmpty).join(' · ')}',
                 ),
               ],
               const SizedBox(height: 20),

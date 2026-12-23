@@ -32,7 +32,7 @@ class HavenApp extends StatelessWidget {
         ChangeNotifierProvider(create: (c) => Session(c.read<AuthService>())),
       ],
       child: MaterialApp(
-        title: 'Haven',
+        title: 'GuardLink',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
         home: const RootGate(),
