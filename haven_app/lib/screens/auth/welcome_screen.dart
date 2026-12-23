@@ -16,7 +16,13 @@ class WelcomeScreen extends StatefulWidget {
 }
 
 class _WelcomeScreenState extends State<WelcomeScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
+  /// Repeats: the light flowing across the headline and down the link.
+  late final AnimationController _flow = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 2600),
+  );
+
   late final AnimationController _c = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 2200),
@@ -27,13 +33,57 @@ class _WelcomeScreenState extends State<WelcomeScreen>
     super.didChangeDependencies();
     if (MediaQuery.disableAnimationsOf(context)) {
       _c.value = 1;
-    } else if (_c.value == 0) {
-      _c.forward();
+      _flow.stop();
+    } else {
+      if (!_flow.isAnimating) _flow.repeat();
+      if (_c.value == 0 && !_c.isAnimating) _start();
     }
   }
 
+  /// Waits until the screen is really visible, so a slow app launch can't
+  /// swallow the entrance.
+  void _start() {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await Future<void>.delayed(const Duration(milliseconds: 350));
+      if (mounted && !_c.isCompleted) _c.forward();
+    });
+  }
+
+  /// Slides a headline line in from one side (-1 left, 1 right).
+  Widget _sideIn(double from, double side, Widget child) => FadeTransition(
+    opacity: _at(from, 0.35),
+    child: SlideTransition(
+      position: Tween(
+        begin: Offset(side, 0),
+        end: Offset.zero,
+      ).animate(_at(from, 0.35)),
+      child: child,
+    ),
+  );
+
+  /// A band of light sweeping sideways across [child].
+  Widget _shine(Widget child) => RepaintBoundary(
+    child: AnimatedBuilder(
+      animation: _flow,
+      child: child,
+      builder: (_, child) {
+        final x = -3 + 6 * _flow.value;
+        return ShaderMask(
+          blendMode: BlendMode.srcIn,
+          shaderCallback: (bounds) => LinearGradient(
+            begin: Alignment(x - 0.6, 0),
+            end: Alignment(x + 0.6, 0),
+            colors: const [_amber, Colors.white, _amber],
+          ).createShader(bounds),
+          child: child,
+        );
+      },
+    ),
+  );
+
   @override
   void dispose() {
+    _flow.dispose();
     _c.dispose();
     super.dispose();
   }
@@ -102,7 +152,19 @@ class _WelcomeScreenState extends State<WelcomeScreen>
             child: ScaleTransition(
               alignment: Alignment.topCenter,
               scale: _at(from + 0.08, 0.15),
-              child: Container(width: 2, height: 24, color: _amber),
+              // A spark travels down the link.
+              child: Container(
+                width: 2,
+                height: 24,
+                color: _amber,
+                child: AnimatedBuilder(
+                  animation: _flow,
+                  builder: (_, _) => Align(
+                    alignment: Alignment(0, -1 + 2 * _flow.value),
+                    child: Container(width: 2, height: 8, color: Colors.white),
+                  ),
+                ),
+              ),
             ),
           ),
       ],
@@ -142,21 +204,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
         ),
         const Spacer(),
         const SizedBox(height: 32),
-        _reveal(
-          0.25,
-          Text.rich(
-            const TextSpan(
-              text: 'Your guard,\n',
-              children: [
-                TextSpan(
-                  text: 'one link away.',
-                  style: TextStyle(color: _amber),
-                ),
-              ],
-            ),
-            style: headline,
-          ),
-        ),
+        _sideIn(0.15, -1, Text('Your guard,', style: headline)),
+        _sideIn(0.3, 1, _shine(Text('one link away.', style: headline))),
         const SizedBox(height: 12),
         _reveal(
           0.33,

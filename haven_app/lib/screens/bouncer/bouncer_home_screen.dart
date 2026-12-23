@@ -86,6 +86,7 @@ class _BouncerHomeScreenState extends State<BouncerHomeScreen> {
           children: [
             anim(
               PageTitle(
+                brand: true,
                 eyebrow: first.isEmpty ? 'Welcome' : 'Hi, $first',
                 title: 'Your work',
                 trailing: StreamBuilder<List<AppNotification>>(

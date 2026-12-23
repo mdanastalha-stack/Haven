@@ -415,7 +415,8 @@ Future<bool> confirmDialog(
               child: FilledButton(
                 onPressed: () => Navigator.pop(c, true),
                 style: FilledButton.styleFrom(
-                  backgroundColor: color,
+                  backgroundColor: destructive ? color : null,
+                  foregroundColor: destructive ? Colors.white : null,
                   minimumSize: const Size.fromHeight(46),
                 ),
                 child: Text(confirm),
@@ -474,7 +475,10 @@ Future<String?> promptText(
         ),
         FilledButton(
           style: destructive
-              ? FilledButton.styleFrom(backgroundColor: HavenColors.declined)
+              ? FilledButton.styleFrom(
+                  backgroundColor: HavenColors.declined,
+                  foregroundColor: Colors.white,
+                )
               : null,
           onPressed: () {
             if (key.currentState!.validate()) {

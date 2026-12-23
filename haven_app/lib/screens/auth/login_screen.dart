@@ -65,7 +65,10 @@ class _LoginScreenState extends State<LoginScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
             children: [
-              const HavenLogo(size: 56, showName: false),
+              const Align(
+                alignment: Alignment.centerLeft,
+                child: HavenLogo(size: 56, showName: false),
+              ),
               const SizedBox(height: 22),
               const PageTitle(
                 title: 'Welcome back',

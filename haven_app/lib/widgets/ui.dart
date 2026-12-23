@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'common.dart';
 
 /// Primary call-to-action with a built-in loading state.
 class PrimaryButton extends StatelessWidget {
@@ -24,7 +25,7 @@ class PrimaryButton extends StatelessWidget {
             width: 22,
             child: CircularProgressIndicator(
               strokeWidth: 2.4,
-              color: Colors.white,
+              color: HavenColors.ink,
             ),
           )
         : Row(
@@ -81,8 +82,12 @@ class PageTitle extends StatelessWidget {
   final String? eyebrow;
   final String? subtitle;
   final Widget? trailing;
+
+  /// Shows the GuardLink mark above the title.
+  final bool brand;
   const PageTitle({
     super.key,
+    this.brand = false,
     required this.title,
     this.eyebrow,
     this.subtitle,
@@ -99,6 +104,10 @@ class PageTitle extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (brand) ...[
+                const HavenLogo(size: 36, showName: false),
+                const SizedBox(height: 14),
+              ],
               if (eyebrow != null) ...[
                 Text(eyebrow!.toUpperCase(), style: t.labelSmall),
                 const SizedBox(height: 6),
@@ -212,7 +221,7 @@ class HeroPanel extends StatelessWidget {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFF09090B), Color(0xFF27272A)],
+          colors: [Color(0xFF0B1020), Color(0xFF1A2342)],
         ),
       ),
       child: child,

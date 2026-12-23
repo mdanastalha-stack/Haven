@@ -62,6 +62,7 @@ class _SignupScreenState extends State<SignupScreen> {
             padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
             children: [
               const PageTitle(
+                brand: true,
                 title: 'Join GuardLink',
                 subtitle: 'First, tell us how you\'ll be using GuardLink.',
               ),

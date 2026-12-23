@@ -50,6 +50,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                 padding: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                 child: FadeSlideIn(
                   child: PageTitle(
+                    brand: true,
                     eyebrow: first.isEmpty ? 'Welcome' : 'Hi, $first',
                     title: 'What do you need covered?',
                     subtitle:
