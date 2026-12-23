@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -36,6 +38,47 @@ class _ExploreScreenState extends State<ExploreScreen> {
       ? widget.initialService!
       : serviceLabels.keys.first;
   String _query = '';
+  final _serviceScroll = ScrollController();
+
+  /// Sized so that 3.4 cards fit: the cut-off card shows there are more.
+  double get _chipWidth =>
+      ((MediaQuery.sizeOf(context).width - 50) / 3.4).clamp(88.0, 130.0);
+
+  @override
+  void initState() {
+    super.initState();
+    // Bring a preselected service into view.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_serviceScroll.hasClients) return;
+      final index = serviceLabels.keys.toList().indexOf(_service);
+      _serviceScroll.jumpTo(
+        math.min(
+          index * (_chipWidth + 10),
+          _serviceScroll.position.maxScrollExtent,
+        ),
+      );
+    });
+  }
+
+  @override
+  void dispose() {
+    _serviceScroll.dispose();
+    super.dispose();
+  }
+
+  /// Scrolls on by one card, and back to the start from the end.
+  void _showMoreServices() {
+    if (!_serviceScroll.hasClients) return;
+    final p = _serviceScroll.position;
+    final target = p.pixels >= p.maxScrollExtent - 4
+        ? 0.0
+        : math.min(p.pixels + _chipWidth + 10, p.maxScrollExtent);
+    _serviceScroll.animateTo(
+      target,
+      duration: Motion.medium,
+      curve: Motion.curve,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,9 +103,49 @@ class _ExploreScreenState extends State<ExploreScreen> {
               ),
             ),
             SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 12, 4),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        'Services',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: _showMoreServices,
+                      style: TextButton.styleFrom(
+                        foregroundColor: HavenColors.muted,
+                        minimumSize: const Size(48, 48),
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text('Swipe for more'),
+                          SizedBox(width: 8),
+                          CircleAvatar(
+                            radius: 14,
+                            backgroundColor: HavenColors.ink,
+                            child: Icon(
+                              Icons.chevron_right_rounded,
+                              size: 20,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SliverToBoxAdapter(
               child: SizedBox(
-                height: 92,
+                height: 96,
                 child: ListView.separated(
+                  controller: _serviceScroll,
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   scrollDirection: Axis.horizontal,
                   itemCount: serviceLabels.length,
@@ -72,6 +155,7 @@ class _ExploreScreenState extends State<ExploreScreen> {
                     return FadeSlideIn(
                       index: i,
                       child: _ServiceChip(
+                        width: _chipWidth,
                         icon: serviceIcons[key]!,
                         label: serviceLabels[key]!,
                         selected: key == _service,
@@ -157,7 +241,9 @@ class _ServiceChip extends StatelessWidget {
   final String label;
   final bool selected;
   final VoidCallback onTap;
+  final double width;
   const _ServiceChip({
+    required this.width,
     required this.icon,
     required this.label,
     required this.selected,
@@ -170,7 +256,7 @@ class _ServiceChip extends StatelessWidget {
       child: AnimatedContainer(
         duration: Motion.medium,
         curve: Motion.curve,
-        width: 96,
+        width: width,
         decoration: BoxDecoration(
           color: selected ? HavenColors.sage : HavenColors.surface,
           borderRadius: BorderRadius.circular(16),
@@ -184,7 +270,7 @@ class _ServiceChip extends StatelessWidget {
             borderRadius: BorderRadius.circular(16),
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.all(10),
+              padding: const EdgeInsets.all(8),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -193,13 +279,13 @@ class _ServiceChip extends StatelessWidget {
                     color: selected ? Colors.white : HavenColors.sage,
                     size: 24,
                   ),
-                  const SizedBox(height: 6),
+                  const SizedBox(height: 8),
                   Text(
                     label,
                     textAlign: TextAlign.center,
                     maxLines: 2,
                     style: TextStyle(
-                      fontSize: 11.5,
+                      fontSize: 13,
                       height: 1.2,
                       fontWeight: FontWeight.w600,
                       color: selected ? Colors.white : HavenColors.ink,

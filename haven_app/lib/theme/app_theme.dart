@@ -17,7 +17,7 @@ class HavenColors {
   static const cream = Color(0xFFFAFAFA); // page background
   static const surface = Colors.white;
   static const ink = Color(0xFF0B1020);
-  static const muted = Color(0xFF71717A);
+  static const muted = Color(0xFF5F6068);
   static const faint = Color(0xFFA1A1AA);
   static const border = Color(0xFFE7E7EA);
 
@@ -93,6 +93,18 @@ class AppTheme {
             height: 1.15,
           );
 
+    // Component themes replace the default text style, so each one needs the
+    // font named or it falls back to the platform font.
+    TextStyle ui(double size, FontWeight weight, [Color? color]) =>
+        useGoogleFonts
+        ? GoogleFonts.inter(fontSize: size, fontWeight: weight, color: color)
+        : TextStyle(
+            fontFamily: 'Inter',
+            fontSize: size,
+            fontWeight: weight,
+            color: color,
+          );
+
     final body =
         (useGoogleFonts
                 ? GoogleFonts.interTextTheme(base.textTheme)
@@ -109,7 +121,7 @@ class AppTheme {
       ),
       titleMedium: body.titleMedium?.copyWith(
         fontSize: 16,
-        fontWeight: FontWeight.w700,
+        fontWeight: FontWeight.w600,
       ),
       titleSmall: body.titleSmall?.copyWith(
         fontSize: 14,
@@ -127,7 +139,7 @@ class AppTheme {
         fontWeight: FontWeight.w700,
       ),
       labelSmall: body.labelSmall?.copyWith(
-        fontSize: 11,
+        fontSize: 12,
         letterSpacing: 1.2,
         fontWeight: FontWeight.w700,
         color: HavenColors.muted,
@@ -217,7 +229,7 @@ class AppTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: HavenColors.sageDark,
-          textStyle: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
+          textStyle: ui(13, FontWeight.w600),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
@@ -231,16 +243,8 @@ class AppTheme {
         side: const BorderSide(color: HavenColors.border),
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
-        labelStyle: const TextStyle(
-          color: HavenColors.ink,
-          fontWeight: FontWeight.w600,
-          fontSize: 13,
-        ),
-        secondaryLabelStyle: const TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.w600,
-          fontSize: 13,
-        ),
+        labelStyle: ui(13, FontWeight.w600, HavenColors.ink),
+        secondaryLabelStyle: ui(13, FontWeight.w600, Colors.white),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: HavenColors.surface,
@@ -259,26 +263,23 @@ class AppTheme {
           ),
         ),
         labelTextStyle: WidgetStateProperty.resolveWith(
-          (s) => TextStyle(
-            fontSize: 11.5,
-            fontWeight: FontWeight.w700,
-            color: s.contains(WidgetState.selected)
+          (s) => ui(
+            12,
+            s.contains(WidgetState.selected) ? FontWeight.w600 : FontWeight.w500,
+            s.contains(WidgetState.selected)
                 ? HavenColors.sageDark
                 : HavenColors.muted,
           ),
         ),
       ),
-      tabBarTheme: const TabBarThemeData(
+      tabBarTheme: TabBarThemeData(
         labelColor: HavenColors.sageDark,
         unselectedLabelColor: HavenColors.muted,
         indicatorColor: HavenColors.amber,
         indicatorSize: TabBarIndicatorSize.label,
         dividerColor: HavenColors.border,
-        labelStyle: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
-        unselectedLabelStyle: TextStyle(
-          fontWeight: FontWeight.w600,
-          fontSize: 14,
-        ),
+        labelStyle: ui(14, FontWeight.w600),
+        unselectedLabelStyle: ui(14, FontWeight.w600),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: HavenColors.surface,
@@ -298,10 +299,7 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: HavenColors.sageDeep,
-        contentTextStyle: const TextStyle(
-          color: Colors.white,
-          fontWeight: FontWeight.w600,
-        ),
+        contentTextStyle: ui(14, FontWeight.w600, Colors.white),
         behavior: SnackBarBehavior.floating,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
@@ -315,14 +313,10 @@ class AppTheme {
         trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
       ),
       dividerTheme: const DividerThemeData(color: HavenColors.border, space: 1),
-      listTileTheme: const ListTileThemeData(
+      listTileTheme: ListTileThemeData(
         iconColor: HavenColors.sage,
-        titleTextStyle: TextStyle(
-          color: HavenColors.ink,
-          fontWeight: FontWeight.w600,
-          fontSize: 15,
-        ),
-        subtitleTextStyle: TextStyle(color: HavenColors.muted, fontSize: 13),
+        titleTextStyle: ui(15, FontWeight.w600, HavenColors.ink),
+        subtitleTextStyle: ui(13, FontWeight.w400, HavenColors.muted),
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: HavenColors.sage,

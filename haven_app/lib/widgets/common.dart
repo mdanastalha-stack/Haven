@@ -260,7 +260,7 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            IconBadge(icon, size: 72),
+            IconBadge(icon, size: 64),
             const SizedBox(height: 18),
             Text(
               title,
@@ -271,7 +271,10 @@ class EmptyState extends StatelessWidget {
             Text(
               message,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodySmall,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                fontSize: 14,
+                color: HavenColors.muted,
+              ),
             ),
             if (action != null) ...[const SizedBox(height: 20), action!],
           ],
