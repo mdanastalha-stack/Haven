@@ -141,7 +141,7 @@ class _ReviewSheetState extends State<_ReviewSheet> {
                     width: 22,
                     child: CircularProgressIndicator(
                       strokeWidth: 2,
-                      color: Colors.white,
+                      color: HavenColors.ink,
                     ),
                   )
                 : const Text('Share review'),

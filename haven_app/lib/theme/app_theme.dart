@@ -6,16 +6,17 @@ import 'package:google_fonts/google_fonts.dart';
 /// Names are kept from the original palette so every screen picks the
 /// new look up automatically: "sage" is now the primary ink tone.
 class HavenColors {
-  static const sage = Color(0xFF18181B); // primary (near-black)
-  static const sageDark = Color(0xFF09090B); // deepest black
-  static const sageDeep = Color(0xFF111113);
-  static const sageSoft = Color(0xFFF1F1F3); // soft grey fill
-  static const sand = Color(0xFF3F3F46); // accent (graphite) – stars etc.
-  static const sandLight = Color(0xFFD4D4D8);
-  static const sandSoft = Color(0xFFF4F4F5);
+  static const sage = Color(0xFF0B1020); // primary (night navy)
+  static const amber = Color(0xFFF2A93B); // brand accent
+  static const sageDark = Color(0xFF070B16); // deepest navy
+  static const sageDeep = Color(0xFF111833);
+  static const sageSoft = Color(0xFFEEF0F6); // soft navy tint
+  static const sand = Color(0xFFD98E1F); // deep amber – stars etc.
+  static const sandLight = Color(0xFFFCD38A);
+  static const sandSoft = Color(0xFFFFF4E0);
   static const cream = Color(0xFFFAFAFA); // page background
   static const surface = Colors.white;
-  static const ink = Color(0xFF18181B);
+  static const ink = Color(0xFF0B1020);
   static const muted = Color(0xFF71717A);
   static const faint = Color(0xFFA1A1AA);
   static const border = Color(0xFFE7E7EA);
@@ -23,7 +24,7 @@ class HavenColors {
   // Status tones stay within the greyscale; only "declined" keeps a
   // very muted red so errors are still recognisable at a glance.
   static const pending = Color(0xFF71717A);
-  static const accepted = Color(0xFF18181B);
+  static const accepted = Color(0xFF0B1020);
   static const declined = Color(0xFFA1403A);
   static const completed = Color(0xFF52525B);
 
@@ -189,10 +190,10 @@ class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style:
             FilledButton.styleFrom(
-              backgroundColor: HavenColors.sage,
-              foregroundColor: Colors.white,
-              disabledBackgroundColor: HavenColors.sage.withValues(alpha: 0.45),
-              disabledForegroundColor: Colors.white,
+              backgroundColor: HavenColors.amber,
+              foregroundColor: HavenColors.ink,
+              disabledBackgroundColor: HavenColors.amber.withValues(alpha: 0.45),
+              disabledForegroundColor: HavenColors.ink.withValues(alpha: 0.55),
               minimumSize: const Size.fromHeight(54),
               shape: RoundedRectangleBorder(borderRadius: r16),
               textStyle: text.labelLarge,
@@ -244,7 +245,7 @@ class AppTheme {
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: HavenColors.surface,
         surfaceTintColor: Colors.transparent,
-        indicatorColor: HavenColors.sageSoft,
+        indicatorColor: HavenColors.sandSoft,
         height: 66,
         shadowColor: Colors.transparent,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
@@ -270,7 +271,7 @@ class AppTheme {
       tabBarTheme: const TabBarThemeData(
         labelColor: HavenColors.sageDark,
         unselectedLabelColor: HavenColors.muted,
-        indicatorColor: HavenColors.sage,
+        indicatorColor: HavenColors.amber,
         indicatorSize: TabBarIndicatorSize.label,
         dividerColor: HavenColors.border,
         labelStyle: TextStyle(fontWeight: FontWeight.w700, fontSize: 14),
