@@ -420,6 +420,8 @@ class SkeletonList extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.separated(
       padding: const EdgeInsets.all(Gap.page),
+      // Sizes to its items, so it can sit inside another scrolling list.
+      shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: count,
       separatorBuilder: (_, _) => const SizedBox(height: 12),
