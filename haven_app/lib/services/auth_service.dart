@@ -73,6 +73,11 @@ class AuthService {
       }
       return e.message ?? 'Something went wrong.';
     }
+    // Upload errors carry the reason from the server, so show it.
+    final text = e.toString();
+    if (text.startsWith('Exception: Upload')) {
+      return text.substring('Exception: '.length);
+    }
     return 'Something went wrong. Please try again.';
   }
 }
