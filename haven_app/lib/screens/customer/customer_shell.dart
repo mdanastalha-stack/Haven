@@ -34,21 +34,22 @@ class _CustomerShellState extends State<CustomerShell> {
         destinations: const [
           NavigationDestination(
             icon: Icon(Icons.search_rounded),
+            selectedIcon: PopIn(child: Icon(Icons.search_rounded)),
             label: 'Explore',
           ),
           NavigationDestination(
             icon: Icon(Icons.event_note_outlined),
-            selectedIcon: Icon(Icons.event_note),
+            selectedIcon: PopIn(child: Icon(Icons.event_note)),
             label: 'Bookings',
           ),
           NavigationDestination(
             icon: Icon(Icons.support_agent_outlined),
-            selectedIcon: Icon(Icons.support_agent),
+            selectedIcon: PopIn(child: Icon(Icons.support_agent)),
             label: 'Support',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
-            selectedIcon: Icon(Icons.person),
+            selectedIcon: PopIn(child: Icon(Icons.person)),
             label: 'Profile',
           ),
         ],

@@ -16,6 +16,14 @@ class RootGate extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Cross-fades between splash, welcome and the signed-in app.
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 320),
+      child: _screen(context),
+    );
+  }
+
+  Widget _screen(BuildContext context) {
     final session = context.watch<Session>();
 
     switch (session.state) {

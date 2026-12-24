@@ -113,7 +113,7 @@ class _LinkedShellState extends State<_LinkedShell> {
                 destinations: [
                   const NavigationDestination(
                     icon: Icon(Icons.home_outlined),
-                    selectedIcon: Icon(Icons.home_rounded),
+                    selectedIcon: PopIn(child: Icon(Icons.home_rounded)),
                     label: 'Home',
                   ),
                   NavigationDestination(
@@ -121,17 +121,17 @@ class _LinkedShellState extends State<_LinkedShell> {
                       isLabelVisible: list.any((x) => x.isOffered),
                       child: const Icon(Icons.work_outline_rounded),
                     ),
-                    selectedIcon: const Icon(Icons.work_rounded),
+                    selectedIcon: const PopIn(child: Icon(Icons.work_rounded)),
                     label: 'Assignments',
                   ),
                   const NavigationDestination(
                     icon: Icon(Icons.event_available_outlined),
-                    selectedIcon: Icon(Icons.event_available),
+                    selectedIcon: PopIn(child: Icon(Icons.event_available)),
                     label: 'Availability',
                   ),
                   const NavigationDestination(
                     icon: Icon(Icons.person_outline),
-                    selectedIcon: Icon(Icons.person),
+                    selectedIcon: PopIn(child: Icon(Icons.person)),
                     label: 'Profile',
                   ),
                 ],

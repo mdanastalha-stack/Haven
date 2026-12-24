@@ -146,6 +146,22 @@ class AppTheme {
       ),
     );
 
+    // Every themed button gently shrinks its label while pressed.
+    Widget pressEffect(
+      BuildContext context,
+      Set<WidgetState> states,
+      Widget? child,
+    ) => AnimatedScale(
+      scale:
+          states.contains(WidgetState.pressed) &&
+              !MediaQuery.disableAnimationsOf(context)
+          ? 0.92
+          : 1,
+      duration: const Duration(milliseconds: 160),
+      curve: Curves.easeOut,
+      child: child,
+    );
+
     final r16 = BorderRadius.circular(14);
     OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(
       borderRadius: r16,
@@ -211,6 +227,7 @@ class AppTheme {
               textStyle: text.labelLarge,
               elevation: 0,
             ).copyWith(
+              foregroundBuilder: pressEffect,
               overlayColor: WidgetStateProperty.all(
                 Colors.white.withValues(alpha: 0.08),
               ),
@@ -224,7 +241,7 @@ class AppTheme {
           side: const BorderSide(color: HavenColors.border),
           shape: RoundedRectangleBorder(borderRadius: r16),
           textStyle: text.labelLarge,
-        ),
+        ).copyWith(foregroundBuilder: pressEffect),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
@@ -233,7 +250,10 @@ class AppTheme {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(10),
           ),
-        ),
+        ).copyWith(foregroundBuilder: pressEffect),
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: ButtonStyle(foregroundBuilder: pressEffect),
       ),
       chipTheme: base.chipTheme.copyWith(
         backgroundColor: HavenColors.surface,
