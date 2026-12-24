@@ -35,6 +35,17 @@ class HavenApp extends StatelessWidget {
         title: 'GuardLink',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light(),
+        // Default system bar look; dark screens override it while shown.
+        builder: (_, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+          value: const SystemUiOverlayStyle(
+            statusBarColor: Colors.transparent,
+            statusBarIconBrightness: Brightness.dark,
+            statusBarBrightness: Brightness.light,
+            systemNavigationBarColor: Colors.white,
+            systemNavigationBarIconBrightness: Brightness.dark,
+          ),
+          child: child!,
+        ),
         home: const RootGate(),
       ),
     );

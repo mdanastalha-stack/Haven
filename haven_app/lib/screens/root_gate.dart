@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import '../models/app_user.dart';
@@ -65,9 +66,25 @@ class RootGate extends StatelessWidget {
 
 class _Splash extends StatelessWidget {
   const _Splash();
+  // Matches the native launch screen (colour and logo size), so the hand-over
+  // from Android to Flutter is invisible.
   @override
   Widget build(BuildContext context) =>
-      const Scaffold(body: Center(child: HavenLogo(size: 72)));
+      const AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarIconBrightness: Brightness.light,
+          statusBarBrightness: Brightness.dark,
+          systemNavigationBarColor: HavenColors.ink,
+          systemNavigationBarIconBrightness: Brightness.light,
+        ),
+        child: Scaffold(
+          backgroundColor: HavenColors.ink,
+          body: Center(
+            child: HavenLogo(size: 165, showName: false, onDark: true),
+          ),
+        ),
+      );
 }
 
 class _Notice extends StatelessWidget {
