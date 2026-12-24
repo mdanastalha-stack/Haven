@@ -38,7 +38,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       await DbService.instance.updateUser(user.uid, photoUrl: url);
       if (mounted) showMessage(context, 'Photo updated');
     } catch (e) {
-      if (mounted) showMessage(context, AuthService.friendlyError(e));
+      debugPrint('Photo upload failed: $e');
+      // Show the real reason (e.g. the Cloudinary message), not a generic one.
+      if (mounted) showMessage(context, 'Photo upload failed: $e');
     } finally {
       if (mounted) setState(() => _uploading = false);
     }

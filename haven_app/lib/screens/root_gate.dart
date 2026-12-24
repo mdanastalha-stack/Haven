@@ -64,27 +64,96 @@ class RootGate extends StatelessWidget {
   }
 }
 
-class _Splash extends StatelessWidget {
+class _Splash extends StatefulWidget {
   const _Splash();
-  // Matches the native launch screen (colour and logo size), so the hand-over
-  // from Android to Flutter is invisible.
+
   @override
-  Widget build(BuildContext context) =>
-      const AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle(
-          statusBarColor: Colors.transparent,
-          statusBarIconBrightness: Brightness.light,
-          statusBarBrightness: Brightness.dark,
-          systemNavigationBarColor: HavenColors.ink,
-          systemNavigationBarIconBrightness: Brightness.light,
-        ),
-        child: Scaffold(
-          backgroundColor: HavenColors.ink,
-          body: Center(
-            child: HavenLogo(size: 165, showName: false, onDark: true),
+  State<_Splash> createState() => _SplashState();
+}
+
+// The emblem matches the native launch screen (colour, size and position), so
+// the hand-over from Android to Flutter is invisible. Only the ripple and the
+// name animate, and neither one delays loading.
+class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+  )..forward();
+
+  late final Animation<double> _name = CurvedAnimation(
+    parent: _controller,
+    curve: const Interval(0, 0.7, curve: Curves.easeOutCubic),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.light,
+        statusBarBrightness: Brightness.dark,
+        systemNavigationBarColor: HavenColors.ink,
+        systemNavigationBarIconBrightness: Brightness.light,
+      ),
+      child: Scaffold(
+        backgroundColor: HavenColors.ink,
+        body: SizedBox.expand(
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              const HavenLogo(size: 165, showName: false, onDark: true),
+              // Ripple from the amber dot, which sits 2% right of centre.
+              Transform.translate(
+                offset: const Offset(3.3, 0),
+                child: AnimatedBuilder(
+                  animation: _controller,
+                  builder: (_, _) {
+                    final t = Curves.easeOut.transform(_controller.value);
+                    return Container(
+                      width: 33 + 47 * t,
+                      height: 33 + 47 * t,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          color: HavenColors.amber.withValues(alpha: 1 - t),
+                          width: 2,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              // Top padding moves the name below the emblem.
+              Padding(
+                padding: const EdgeInsets.only(top: 230),
+                child: FadeTransition(
+                  opacity: _name,
+                  child: SlideTransition(
+                    position: Tween(
+                      begin: const Offset(0, 0.35),
+                      end: Offset.zero,
+                    ).animate(_name),
+                    child: Text(
+                      'GuardLink',
+                      style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-      );
+      ),
+    );
+  }
 }
 
 class _Notice extends StatelessWidget {
