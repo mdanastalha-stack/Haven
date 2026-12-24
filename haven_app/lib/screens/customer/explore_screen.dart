@@ -276,7 +276,7 @@ class _ServiceChip extends StatelessWidget {
                 children: [
                   Icon(
                     icon,
-                    color: selected ? Colors.white : HavenColors.sage,
+                    color: selected ? HavenColors.amber : HavenColors.sage,
                     size: 24,
                   ),
                   const SizedBox(height: 8),
@@ -288,7 +288,7 @@ class _ServiceChip extends StatelessWidget {
                       fontSize: 13,
                       height: 1.2,
                       fontWeight: FontWeight.w600,
-                      color: selected ? Colors.white : HavenColors.ink,
+                      color: selected ? HavenColors.amber : HavenColors.ink,
                     ),
                   ),
                 ],
