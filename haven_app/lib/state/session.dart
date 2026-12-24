@@ -23,8 +23,11 @@ class Session extends ChangeNotifier {
   double commissionPercent = 10;
   double taxPercent = 18;
 
-  Session(this.auth) {
-    _authSub = auth.authChanges().listen(_onAuth);
+  /// [ready] completes when Firebase has started.
+  Session(this.auth, {Future<void>? ready}) {
+    (ready ?? Future<void>.value()).then((_) {
+      _authSub = auth.authChanges().listen(_onAuth);
+    });
   }
 
   /// A signed-in session with a fixed user and no Firebase listeners.

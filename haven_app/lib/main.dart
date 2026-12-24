@@ -9,27 +9,34 @@ import 'services/auth_service.dart';
 import 'state/session.dart';
 import 'theme/app_theme.dart';
 
-Future<void> main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
+  // Not awaited: the splash appears and animates while Firebase starts.
+  final firebaseReady = Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.dark,
     ),
   );
-  runApp(const HavenApp());
+  runApp(HavenApp(firebaseReady: firebaseReady));
 }
 
 class HavenApp extends StatelessWidget {
-  const HavenApp({super.key});
+  final Future<void>? firebaseReady;
+  const HavenApp({super.key, this.firebaseReady});
 
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
         Provider(create: (_) => AuthService()),
-        ChangeNotifierProvider(create: (c) => Session(c.read<AuthService>())),
+        ChangeNotifierProvider(
+          create: (c) =>
+              Session(c.read<AuthService>(), ready: firebaseReady),
+        ),
       ],
       child: MaterialApp(
         title: 'GuardLink',
