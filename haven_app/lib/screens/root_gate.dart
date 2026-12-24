@@ -94,34 +94,50 @@ class _Splash extends StatefulWidget {
 
 // Android's launch screen shows only the amber dot, in this same spot. The G
 // then draws out of the dot and the name floats up letter by letter.
-class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
+class _SplashState extends State<_Splash> with TickerProviderStateMixin {
   static const _word = 'GuardLink';
 
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1400),
+    duration: const Duration(milliseconds: 2200),
     value: widget.played ? 1 : 0,
+    // Plays even if the phone has system animations turned down or off.
+    animationBehavior: AnimationBehavior.preserve,
+  );
+
+  /// The dot breathes if the app is still loading after the intro.
+  late final AnimationController _wait = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 700),
+    animationBehavior: AnimationBehavior.preserve,
   );
 
   @override
   void initState() {
     super.initState();
-    if (widget.played) return;
-    // Start once the first frame is up, so the beginning isn't lost.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      if (MediaQuery.disableAnimationsOf(context)) {
-        _c.value = 1;
-        widget.onDone();
-      } else {
-        _c.forward().whenComplete(widget.onDone);
-      }
-    });
+    if (widget.played) {
+      _wait.repeat(reverse: true);
+    } else {
+      _play();
+    }
+  }
+
+  /// Starts only once the screen is really visible: after Flutter's first
+  /// frame is drawn and Android's launch screen has had time to leave.
+  Future<void> _play() async {
+    await WidgetsBinding.instance.waitUntilFirstFrameRasterized;
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    if (!mounted) return;
+    await _c.forward();
+    if (!mounted) return;
+    _wait.repeat(reverse: true);
+    widget.onDone();
   }
 
   @override
   void dispose() {
     _c.dispose();
+    _wait.dispose();
     super.dispose();
   }
 
@@ -146,7 +162,7 @@ class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
         backgroundColor: HavenColors.ink,
         body: SizedBox.expand(
           child: AnimatedBuilder(
-            animation: _c,
+            animation: Listenable.merge([_c, _wait]),
             builder: (_, _) => Stack(
               alignment: Alignment.center,
               children: [
@@ -154,7 +170,8 @@ class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
                   dimension: 165,
                   child: CustomPaint(
                     painter: _FromDotPainter(
-                      _part(0.08, 0.62, Curves.easeInOutCubic),
+                      _part(0, 0.65, Curves.easeInOut),
+                      _wait.value,
                     ),
                   ),
                 ),
@@ -177,8 +194,8 @@ class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
   }
 
   Widget _letter(int i, TextStyle? style) {
-    final from = 0.45 + i * 0.04;
-    final t = _part(from, from + 0.22, Curves.easeOutCubic);
+    final from = 0.5 + i * 0.04;
+    final t = _part(from, from + 0.18, Curves.easeOut);
     return Opacity(
       opacity: t,
       child: Transform.translate(
@@ -192,7 +209,8 @@ class _SplashState extends State<_Splash> with SingleTickerProviderStateMixin {
 /// The emblem on its 100×100 grid, drawn outwards starting at the dot.
 class _FromDotPainter extends CustomPainter {
   final double progress;
-  const _FromDotPainter(this.progress);
+  final double pulse;
+  const _FromDotPainter(this.progress, this.pulse);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -222,13 +240,14 @@ class _FromDotPainter extends CustomPainter {
     // Painted last, so the line appears to come from underneath it.
     canvas.drawCircle(
       const Offset(52, 50),
-      10,
+      10 + 2 * pulse,
       Paint()..color = HavenColors.amber,
     );
   }
 
   @override
-  bool shouldRepaint(covariant _FromDotPainter old) => old.progress != progress;
+  bool shouldRepaint(covariant _FromDotPainter old) =>
+      old.progress != progress || old.pulse != pulse;
 }
 
 class _Notice extends StatelessWidget {
