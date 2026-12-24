@@ -254,30 +254,34 @@ class EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(40, 32, 40, 48),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            IconBadge(icon, size: 64),
-            const SizedBox(height: 18),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 6),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontSize: 14,
-                color: HavenColors.muted,
+    // Keyed by title, so it animates again when the message changes.
+    return FadeSlideIn(
+      key: ValueKey(title),
+      child: Center(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(40, 32, 40, 48),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconBadge(icon, size: 64),
+              const SizedBox(height: 18),
+              Text(
+                title,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium,
               ),
-            ),
-            if (action != null) ...[const SizedBox(height: 20), action!],
-          ],
+              const SizedBox(height: 6),
+              Text(
+                message,
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontSize: 14,
+                  color: HavenColors.muted,
+                ),
+              ),
+              if (action != null) ...[const SizedBox(height: 20), action!],
+            ],
+          ),
         ),
       ),
     );

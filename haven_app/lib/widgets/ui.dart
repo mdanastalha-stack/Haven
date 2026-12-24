@@ -38,7 +38,15 @@ class PrimaryButton extends StatelessWidget {
               Text(label),
             ],
           );
-    return FilledButton(onPressed: loading ? null : onPressed, child: child);
+    final button = FilledButton(
+      onPressed: loading ? null : onPressed,
+      // Cross-fades between the label and the spinner.
+      child: AnimatedSwitcher(
+        duration: Motion.medium,
+        child: KeyedSubtree(key: ValueKey(loading), child: child),
+      ),
+    );
+    return onPressed == null || loading ? button : Pressable(child: button);
   }
 }
 
@@ -57,7 +65,7 @@ class SecondaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
+    final button = OutlinedButton(
       onPressed: onPressed,
       style: color == null
           ? null
@@ -73,6 +81,7 @@ class SecondaryButton extends StatelessWidget {
         ],
       ),
     );
+    return onPressed == null ? button : Pressable(child: button);
   }
 }
 
@@ -542,16 +551,36 @@ class _FadeSlideInState extends State<FadeSlideIn>
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _a,
-      child: widget.child,
-      builder: (_, child) => Opacity(
-        opacity: _a.value,
-        child: Transform.translate(
+    if (MediaQuery.disableAnimationsOf(context)) return widget.child;
+    // FadeTransition repaints without rebuilding, which is cheaper.
+    return FadeTransition(
+      opacity: _a,
+      child: AnimatedBuilder(
+        animation: _a,
+        child: widget.child,
+        builder: (_, child) => Transform.translate(
           offset: Offset(0, widget.offset * (1 - _a.value)),
           child: child,
         ),
       ),
+    );
+  }
+}
+
+/// Pops its child in when it first appears, e.g. a newly selected tab icon.
+class PopIn extends StatelessWidget {
+  final Widget child;
+  const PopIn({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    if (MediaQuery.disableAnimationsOf(context)) return child;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.7, end: 1),
+      duration: Motion.medium,
+      curve: Curves.easeOutBack,
+      builder: (_, scale, child) => Transform.scale(scale: scale, child: child),
+      child: child,
     );
   }
 }
@@ -589,8 +618,8 @@ class _PressableState extends State<Pressable> {
   }
 }
 
-/// IndexedStack that keeps every tab alive but cross-fades (with a small
-/// lift) when the selected tab changes.
+/// IndexedStack that keeps every tab alive. The new tab fades and slides in
+/// from the side it sits on in the navigation bar.
 class FadeIndexedStack extends StatefulWidget {
   final int index;
   final List<Widget> children;
@@ -611,29 +640,42 @@ class _FadeIndexedStackState extends State<FadeIndexedStack>
     duration: Motion.medium,
     value: 1,
   );
+  late final CurvedAnimation _a = CurvedAnimation(
+    parent: _c,
+    curve: Motion.curve,
+  );
+
+  /// 1 when moving to a tab on the right, -1 when moving left.
+  double _direction = 1;
 
   @override
   void didUpdateWidget(FadeIndexedStack old) {
     super.didUpdateWidget(old);
-    if (old.index != widget.index) _c.forward(from: 0);
+    if (old.index == widget.index) return;
+    _direction = widget.index > old.index ? 1 : -1;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _c.value = 1;
+    } else {
+      _c.forward(from: 0);
+    }
   }
 
   @override
   void dispose() {
+    _a.dispose();
     _c.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final a = CurvedAnimation(parent: _c, curve: Motion.curve);
     return FadeTransition(
-      opacity: a,
+      opacity: _a,
       child: SlideTransition(
         position: Tween(
-          begin: const Offset(0, 0.012),
+          begin: Offset(0.08 * _direction, 0),
           end: Offset.zero,
-        ).animate(a),
+        ).animate(_a),
         child: IndexedStack(index: widget.index, children: widget.children),
       ),
     );

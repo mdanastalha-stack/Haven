@@ -271,27 +271,31 @@ class _ServiceChip extends StatelessWidget {
             onTap: onTap,
             child: Padding(
               padding: const EdgeInsets.all(8),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    icon,
-                    color: selected ? HavenColors.amber : HavenColors.sage,
-                    size: 24,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    style: TextStyle(
-                      fontSize: 13,
-                      height: 1.2,
-                      fontWeight: FontWeight.w600,
-                      color: selected ? HavenColors.amber : HavenColors.ink,
+              // Fades the icon and name to orange along with the card.
+              child: TweenAnimationBuilder<Color?>(
+                tween: ColorTween(
+                  end: selected ? HavenColors.amber : HavenColors.ink,
+                ),
+                duration: Motion.medium,
+                curve: Motion.curve,
+                builder: (_, color, _) => Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(icon, color: color, size: 24),
+                    const SizedBox(height: 8),
+                    Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.2,
+                        fontWeight: FontWeight.w600,
+                        color: color,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
